@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K SubRip (.srt) 定时文本字幕时间轴解析器，校验分/秒(<60)、毫秒(<1000)与严格递增起止时刻(start<end)。",
+  "domain": "起始/结束分秒毫秒边界与倒序时间区间共 24 组 SRT 字幕验证。",
+  "mutant": [
+    "    if end_ms <= start_ms {",
+    "    if end_ms < start_ms {"
+  ]
+}
