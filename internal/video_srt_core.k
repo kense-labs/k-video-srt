@@ -1,4 +1,4 @@
-namespace core;
+namespace video_srt_core;
 
 import std;
 

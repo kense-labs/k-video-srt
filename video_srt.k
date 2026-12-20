@@ -1,7 +1,7 @@
 namespace video_srt;
 
 import std;
-import .internal.core;
+import .internal.video_srt_core;
 
 struct SrtCueSpec {
     cue_index: i64 = 1,
@@ -35,11 +35,11 @@ fn parse_cues(req: SrtCueSpec&) -> SrtCue {
     if req.cue_index <= 0 {
         return SrtCue { ok: false, rc: 1, .. };
     }
-    if !core::valid_hms(req.sh, req.sm, req.ss, req.sms) || !core::valid_hms(req.eh, req.em, req.es, req.ems) {
+    if !video_srt_core::valid_hms(req.sh, req.sm, req.ss, req.sms) || !video_srt_core::valid_hms(req.eh, req.em, req.es, req.ems) {
         return SrtCue { ok: false, rc: 2, .. };
     }
-    let start_ms = core::to_ms(req.sh, req.sm, req.ss, req.sms);
-    let end_ms = core::to_ms(req.eh, req.em, req.es, req.ems);
+    let start_ms = video_srt_core::to_ms(req.sh, req.sm, req.ss, req.sms);
+    let end_ms = video_srt_core::to_ms(req.eh, req.em, req.es, req.ems);
     if end_ms <= start_ms {
         return SrtCue { ok: false, rc: 3, .. };
     }
