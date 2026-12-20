@@ -1,6 +1,6 @@
 package {
     name = "video_srt"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1597 K 定时文本字幕 (图形与媒体 / 视频与字幕)"
