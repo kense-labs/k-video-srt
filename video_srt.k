@@ -23,7 +23,7 @@ struct SrtCue {
     duration_ms: i64  = 0,
 }
 
-fn srt_diagnostic(rc: i64) -> const u8[:] {
+inline fn srt_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_cue_index"; }
     if rc == 2 { return "invalid_srt_timestamp_field"; }
@@ -31,7 +31,7 @@ fn srt_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn parse_cues(req: SrtCueSpec&) -> SrtCue {
+inline fn parse_cues(req: SrtCueSpec&) -> SrtCue {
     if req.cue_index <= 0 {
         return SrtCue { ok: false, rc: 1, .. };
     }
